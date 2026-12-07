@@ -11,10 +11,9 @@ tags:
   - "automation"
 arc:
   node:
-    small: true
-    order: 2
+    group: systems
     label: "Coldstore"
-    sub: "Syncthing cold-storage daemon · Go, React, SQLite"
+    sub: "Syncthing Cold-Storage Daemon"
     span: "Aug 2026"
 ---
 Coldstore handles storage, syncing, and file management for my home server. Syncthing syncs phones and laptops to the server; Coldstore's daemon keeps each Syncthing folder under a size budget by moving the least-recently-touched files to a cold archive on the server. Syncthing propagates the deletion to the client devices, so archiving on the server frees space on the phone and laptop.

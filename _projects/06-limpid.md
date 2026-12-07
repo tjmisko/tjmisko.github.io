@@ -15,17 +15,16 @@ arc:
     sub: "Read and Answer Agent Responses"
     span: "Oct 2026 – Present"
 ---
-Limpid is a lightweight GUI built to review agent turns, markdown files, or HTML. When coding agents produce multi-part responses with tables, codeblocks, math, and diagrams too unfriendly to read and comment on from your terminal, pop a limpid window with `/read`, navigate the page with your keyboard, insert comments and answer questions right in the page, and submit your feedback to an agent automatically on `:wq`.
-
-Limpid brings the terminal-centered workflow into the document: block cursor moves text-blockwise through the page with vim-style keys. You can also comment in situ on any paragraph, table, or code block. Agents optionally list what they need from you under a `## Questions` heading, and Limpid turns each item into a field with numbered suggested answers. When you `:wq`, the answers are packed into a compact reply that quotes each block you responded to, and that reply wakes the agent session that wrote the page.
+Limpid is a lightweight Rust GUI to review agent turns, markdown files, and HTML. When coding agents produce multi-part responses with tables, codeblocks, math, and diagrams too unfriendly to read and comment on from your terminal, pop a limpid window with `/read`, navigate the page using your keyboard with vim-style modal editing, insert comments and answer questions `in situ`, edit agent-text directly, and submit your feedback to an agent automatically on `:wq`.
 
 ## Design Priorities
-* **Fast**: A window should feel as quick as opening a file in the editor. With the host running, a new window opens in under a tenth of a second, and a cold start is faster than Chrome, Chromium, or Firefox on the same page.
+* **Fast**: A window should feel as quick as opening a file in the editor. With the host running, a new window opens in <100ms second, and cold starts are significantly faster than Chrome, Chromium, or Firefox on the same page.
 * **Transparent to agents**: Agents write ordinary markdown. The questions convention is one line in an instruction file and reads normally in a terminal, so an agent that ignores it breaks nothing.
 * **Read-only except comments**: Limpid never edits what the agent wrote. It stores only your replies, beside the page.
 * **Keyboard-first**: Maintains the terminal-based workflow. Actions have keys, and vendored codemirror provides Vim-style text-editing inside comment blocks.
 
 ## Technical Details
+<!--2026-12-07: Revise to bring up to date with the refactor that thinned out the GTK4/webkit host-->
 * Rust workspace with three binaries. A small frontend command renders the page and hands it over a Unix socket to a long-running GTK4/WebKit host, which keeps one shared web process for all windows (so additional windows only need a few MiB of additional memory).
 * Standard HTML is augmented with the basics needed for working effectively with agent responses:
   * Syntax highlighting uses treesitter grammars loaded at runtime, so that markdown codeblocks get proper syntax highlighting. 
