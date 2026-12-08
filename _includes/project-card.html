@@ -6,15 +6,48 @@ degree opens the same card format a project does.
 
   p  the document to render (a project or an experience)
 {%- endcomment -%}
+{%- capture linkbox -%}
+            <ul class="project-linkbox">
+                {%- if include.p.github -%}<li><a rel="me" href="https://github.com/tjmisko/{{ include.p.github | cgi_escape | escape }}" target="_blank" title="{{ include.p.github | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#github' | relative_url }}"></use></svg></a></li>{%- endif -%}
+                {%- if include.p.external-github -%}<li><a rel="me" href="https://github.com/{{ include.p.external-github | escape }}" target="_blank" title="{{ include.p.github | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#github' | relative_url }}"></use></svg></a></li>{%- endif -%}
+                {%- if include.p.youtube-playlist -%}<li><a rel="me" href="https://www.youtube.com/playlist?list={{ include.p.youtube-playlist | cgi_escape | escape }}" target="_blank" title="Youtube Playlist"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#youtube' | relative_url }}"></use></svg></a></li>{%- endif -%}
+                {%- comment -%}pdf-link hands the file to the page's own viewer
+                rather than to the browser, which is as likely to drop a PDF in
+                Downloads as to show it. The href stays a real link underneath,
+                for a modified click and for no-JS. The single-file build
+                carries no PDFs, so it drops the link.{%- endcomment -%}
+                {%- if include.p.pdf and site.single_file != true -%}<li><a class="pdf-link" rel="me" href="./{{ include.p.pdf }}.pdf" target="_blank" title="{{ include.p.pdf | escape }}" data-pdf-title="{{ include.p.project-title | escape }}" data-pdf-download="{{ include.p.pdf }}.pdf"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#pdf' | relative_url }}"></use></svg></a></li>{%- endif -%}
+                {%- if include.p.html -%}<li><a rel="me" href="./{{ include.p.html }}.html" target="_blank" title="{{ include.p.html | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#html' | relative_url }}"></use></svg></a></li>{%- endif -%}
+                {%- if include.p.website -%}<li><a rel="me" href="https://{{ include.p.website | escape }}" target="_blank" title="{{ include.p.website | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#website' | relative_url }}"></use></svg></a></li>{%- endif -%}
+                {%- if include.p.google-drive -%}<li><a rel="me" href="https://drive.google.com/drive/{{ include.p.google-drive | escape }}" target="_blank" title="https://drive.google.com/drive/{{ include.p.google-drive  | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#google-drive' | relative_url }}"></use></svg></a></li>{%- endif -%}
+            </ul>
+{%- endcapture -%}
+{%- capture languages -%}
+            {%- if include.p.languages -%}
+              <div class="project-languages">
+                <div class="project-languages-bar" aria-hidden="true">
+                  {%- for l in include.p.languages -%}<span style="width: {{ l.percent }}%; background: {{ l.color }};"></span>{%- endfor -%}
+                </div>
+                <ul class="project-languages-legend">
+                  {%- for l in include.p.languages -%}<li><i style="background: {{ l.color }};"></i>{{ l.name }} {{ l.percent | round }}%</li>{%- endfor -%}
+                </ul>
+              </div>
+            {%- endif %}
+{%- endcapture -%}
+{%- assign status_class = "is-done" -%}
+{%- if include.p.project-status contains "Active" -%}{%- assign status_class = "is-active" -%}{%- endif -%}
 <button class="project-card {{ include.p.tags | join }}" data-project="{{ include.p.slug }}">
     <div class="project-flex-wrapper">
         <div class="project-upper">
+            <div class="project-corner">{{ linkbox }}</div>
             <h1 class="project-title"> {{ include.p.project-title }}</h1>
             <h2 class="project-type"> {{ include.p.project-type | replace: " - ", " · " }} </h2>
+            {{ languages }}
             <p class="project-headline"> {{ include.p.project-headline }} </p>
             <div class="project-description" style="display: none;"> {{ include.p.content }}</div>
         </div>
         <div class="project-footer">
+            <div class="project-face-languages">{{ languages }}</div>
             {%- comment -%}A long-form writeup, named by its own title. The
             footer is row-reverse, so first here is the bottom-right corner.
             Shown in the modal only (.project-writeup in home.scss). The
@@ -32,22 +65,9 @@ degree opens the same card format a project does.
                 </a>
               {%- endif -%}
             {%- endif -%}
-            <ul class="project-linkbox">
-                {%- if include.p.github -%}<li><a rel="me" href="https://github.com/tjmisko/{{ include.p.github | cgi_escape | escape }}" target="_blank" title="{{ include.p.github | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#github' | relative_url }}"></use></svg></a></li>{%- endif -%}
-                {%- if include.p.external-github -%}<li><a rel="me" href="https://github.com/{{ include.p.external-github | escape }}" target="_blank" title="{{ include.p.github | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#github' | relative_url }}"></use></svg></a></li>{%- endif -%}
-                {%- if include.p.youtube-playlist -%}<li><a rel="me" href="https://www.youtube.com/playlist?list={{ include.p.youtube-playlist | cgi_escape | escape }}" target="_blank" title="Youtube Playlist"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#youtube' | relative_url }}"></use></svg></a></li>{%- endif -%}
-                {%- comment -%}pdf-link hands the file to the page's own viewer
-                rather than to the browser, which is as likely to drop a PDF in
-                Downloads as to show it. The href stays a real link underneath,
-                for a modified click and for no-JS. The single-file build
-                carries no PDFs, so it drops the link.{%- endcomment -%}
-                {%- if include.p.pdf and site.single_file != true -%}<li><a class="pdf-link" rel="me" href="./{{ include.p.pdf }}.pdf" target="_blank" title="{{ include.p.pdf | escape }}" data-pdf-title="{{ include.p.project-title | escape }}" data-pdf-download="{{ include.p.pdf }}.pdf"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#pdf' | relative_url }}"></use></svg></a></li>{%- endif -%}
-                {%- if include.p.html -%}<li><a rel="me" href="./{{ include.p.html }}.html" target="_blank" title="{{ include.p.html | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#html' | relative_url }}"></use></svg></a></li>{%- endif -%}
-                {%- if include.p.website -%}<li><a rel="me" href="https://{{ include.p.website | escape }}" target="_blank" title="{{ include.p.website | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#website' | relative_url }}"></use></svg></a></li>{%- endif -%}
-                {%- if include.p.google-drive -%}<li><a rel="me" href="https://drive.google.com/drive/{{ include.p.google-drive | escape }}" target="_blank" title="https://drive.google.com/drive/{{ include.p.google-drive  | escape }}"><svg class="svg-icon grey"><use xlink:href="{{ '/assets/minima-social-icons.svg#google-drive' | relative_url }}"></use></svg></a></li>{%- endif -%}
-            </ul>
+            {{ linkbox }}
             <div class="project-type-box">
-              <p class="project-status {% if include.p.project-status contains 'Active' %}is-active{% else %}is-done{% endif %}" title="Status: {{ include.p.project-status | replace: ' - ', ' · ' }}">{{ include.p.project-status | replace: " - ", " · " }}</p>
+              <p class="project-status {{ status_class }}" title="Status: {{ include.p.project-status | replace: ' - ', ' · ' }}">{{ include.p.project-status | replace: " - ", " · " }}</p>
               {% if include.p.project-supervisor %}<p class="project-type project-supervisor" style="display: none;"> <b> Supervisor: </b> {{ include.p.project-supervisor }} </p> {% endif %}
               {% if include.p.project-collaborators %}<p class="project-type project-collaborators" style="display: none;"> <b> Collaborators: </b> {{ include.p.project-collaborators }} </p> {% endif %}
             </div>

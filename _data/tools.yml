@@ -2,7 +2,6 @@
 views:
   - id: tools
     tab: Tools
-    throughline: As I've developed my technical skills, I've found myself drawn to malleable, configurable tools and technology ecosystems that reward investment.
     groups:
       - group: Computing
         tools:
@@ -91,24 +90,18 @@ views:
                 ongoing: true
                 span: mid-2025 – now
                 note: >-
-                  I occasionally jump in to fix something simple, but these days I mostly declare the
-                  behavior I'd like in natural language and have a coding agent do the rest. The time
-                  spent actually understanding the frontend and building things myself makes it easy
-                  to steer agents when they go off track.
-
+                  I occasionally jump in to fix something simple, but these days, like
+                  everybody, I mostly declare the behavior I want and let a coding agent
+                  do the rest.
           - name: Bash
             family: language
             start: 2023-07-01
             span: 2023 – now
             ongoing: true
             note: >-
-              The locus of computer work shifted to the terminal in 2023 for me,
-              so Bash became the <i>lingua franca</i> of daily computing tasks,
-              providing a gateway to the Vim, Obsidian, and plaintext tool
-              ecosystem. Some background and depth in writing and reading
-              Bash has proved surprisingly handy in the era of coding agents,
-              making supervision at a glance effortless.
-
+              Bash has driven my workflow since 2023 and was a gateway
+              into Vim, Obsidian, and plaintext tool ecosystem. This
+              background proved handy for supervising coding agents.
           - name: TypeScript
             family: language
             start: 2024-01-01

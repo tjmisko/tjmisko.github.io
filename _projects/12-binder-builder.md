@@ -4,6 +4,10 @@ project-type: "Automation - Internal Tool - Python"
 project-status: "Completed May 2024"
 project-headline: "A command-line tool that matches expert-report footnotes to their sources, highlights the cited passage, and structures the QC and verification loop, cutting per-footnote checking time from 60+ seconds to 20."
 writeup: /projects/binder-builder/
+# Percent of bytes, from `gh api repos/tjmisko/BinderBuilder/languages` (2026-12-07)
+languages:
+  - { name: Python, percent: 95.7, color: "#3f7fc1" }
+  - { name: Shell, percent: 4.3, color: "#89e051" }
 tags:
   - "all"
   - "software"

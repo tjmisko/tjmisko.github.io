@@ -2,7 +2,7 @@
 project-title: "Retend"
 project-type: "Time Tracking - Bash, Neovim & Go"
 project-status: "Completed Early 2024" 
-project-headline: "Retrospective time tracking system and dashboard in fifteen minute intervals." 
+project-headline: "Retrospective time tracking system and dashboard." 
 deck: false
 tags:
   - "all"

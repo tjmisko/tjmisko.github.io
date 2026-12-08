@@ -4,6 +4,12 @@ project-type: "Custom Agents - Rust & React"
 project-status: "Active - Prototyping"
 project-headline: "Preprocesses scientific papers so you can read into a literature outside your field. Agents map each paper's sections and key ideas so you can find what's worth reading quickly. A graph view of a paper's citations helps you build a reading ramp up to it."
 website: lysilogy.com
+# Percent of bytes, from `gh api repos/tjmisko/Lysilogy/languages` (2026-12-07)
+languages:
+  - { name: Rust, percent: 64.9, color: "#dea584" }
+  - { name: TypeScript, percent: 15.9, color: "#7cc7e8" }
+  - { name: Python, percent: 8.3, color: "#3f7fc1" }
+  - { name: Other, percent: 10.9, color: "#6e6e73" }
 tags:
   - "all"
   - "software"

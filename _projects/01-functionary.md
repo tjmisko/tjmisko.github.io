@@ -4,6 +4,12 @@ project-type: "Automation Harness - Rust & React"
 project-status: "Active - Iteration and Development"
 project-headline: "Agent harness for knowledge work. A coding agent drafts your process as a flow of prebuilt blocks on a visual canvas, where you can inspect and edit it. The flow compiles to Rust and runs in a sandboxed backend."
 website: functionary.app
+# Percent of bytes, from `gh api repos/tjmisko/Functionary/languages` (2026-12-07)
+languages:
+  - { name: Rust, percent: 70.2, color: "#dea584" }
+  - { name: TypeScript, percent: 23.5, color: "#7cc7e8" }
+  - { name: Python, percent: 3.3, color: "#3f7fc1" }
+  - { name: Other, percent: 3.0, color: "#6e6e73" }
 tags:
   - "all"
   - "software"

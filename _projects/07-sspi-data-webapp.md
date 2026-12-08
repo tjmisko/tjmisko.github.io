@@ -7,6 +7,12 @@ github: sspi-data-webapp
 website: sspi.world
 project-supervisor: Clair Brown
 project-collaborators: Max Strongman, Ruotong Xu, Aadil Jamari
+# Percent of bytes, from `gh api repos/tjmisko/sspi-data-webapp/languages` (2026-12-07)
+languages:
+  - { name: Python, percent: 58.6, color: "#3f7fc1" }
+  - { name: JavaScript, percent: 25.3, color: "#f1e05a" }
+  - { name: CSS, percent: 8.0, color: "#8a63b8" }
+  - { name: Other, percent: 8.1, color: "#6e6e73" }
 tags:
   - "all"
   - "data"
@@ -17,7 +23,7 @@ arc:
   start: 2023.2
   end: 2026
   label: "sspi.world"
-  sub: "Flask · MongoDB · ETL DAG · CLI · CI/CD"
+  sub: "Data Platform and Website for SSPI"
   span: "Feb 2023 – Dec 2025"
   phases:
     - start: 2023.2

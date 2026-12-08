@@ -3,6 +3,11 @@ project-title: "Commodore"
 project-type: "Build Scheduler Daemon - Rust"
 project-status: "Active - Daily Use"
 project-headline: "One build queue per machine for coding agents and CI. A daemon starts builds only when memory, pressure, and disk allow, and places each run on the host expected to finish it soonest."
+# Percent of bytes, from `gh api repos/tjmisko/Commodore/languages` (2026-12-07)
+languages:
+  - { name: Rust, percent: 93.9, color: "#dea584" }
+  - { name: TypeScript, percent: 3.6, color: "#7cc7e8" }
+  - { name: Other, percent: 2.5, color: "#6e6e73" }
 tags:
   - "all"
   - "software"

@@ -366,16 +366,11 @@ layout: default
       <button type="button" class="arc-toggle-btn is-active" role="tab" data-view="work"
               id="arc-tab-work" aria-controls="arc-view-work" aria-selected="true"
               aria-label="Work" aria-describedby="arc-tip-work">Work
-        <span class="arc-pop arc-pop--tab" id="arc-tip-work" role="tooltip">
-          Started in economics research, but learned along the way that I like building the tools and
-          infrastructure that support research and knowledge work.
-        </span>
       </button>
       <button type="button" class="arc-toggle-btn" role="tab" data-view="{{ primary.id }}" tabindex="-1"
               id="arc-tab-{{ primary.id }}" aria-controls="arc-view-{{ primary.id }}"
               aria-selected="false" aria-label="{{ primary.tab }}"
               aria-describedby="arc-tip-{{ primary.id }}">{{ primary.tab }}
-        <span class="arc-pop arc-pop--tab" id="arc-tip-{{ primary.id }}" role="tooltip">{{ primary.throughline }}</span>
       </button>
     </div>
     <div class="arc-detail-sources" hidden>

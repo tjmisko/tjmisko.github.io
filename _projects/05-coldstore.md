@@ -4,6 +4,11 @@ project-type: "Storage Daemon - Go, React & SQLite"
 project-status: "Active - Deployed Aug 2026"
 project-headline: "A home-server daemon that keeps Syncthing folders under a size budget by archiving old files to cold storage, with a keyboard-driven web gallery for browsing, tagging, and restoring them."
 github: Coldstore
+# Percent of bytes, from `gh api repos/tjmisko/Coldstore/languages` (2026-12-07)
+languages:
+  - { name: Go, percent: 74.6, color: "#00add8" }
+  - { name: TypeScript, percent: 23.9, color: "#7cc7e8" }
+  - { name: Other, percent: 1.5, color: "#6e6e73" }
 tags:
   - "all"
   - "software"
@@ -11,7 +16,9 @@ tags:
   - "automation"
 arc:
   node:
-    group: systems
+    small: true
+    order: 0
+    kind: cli
     label: "Coldstore"
     sub: "Syncthing Cold-Storage Daemon"
     span: "Aug 2026"

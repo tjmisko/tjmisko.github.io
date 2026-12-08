@@ -4,6 +4,12 @@ project-type: "Agent Response Reader - Rust, GTK & WebKit"
 project-status: "Active - Daily Use"
 project-headline: "A snappy, keyboard-driven reader for coding-agent responses, HTML artifacts, and markdown. Read a long answer as a clean page, comment on any block or answer the agent's questions <i>in situ</i>, and send responses back to the session on close."
 github: limpid
+# Percent of bytes, from `gh api repos/tjmisko/limpid/languages` (2026-12-07)
+languages:
+  - { name: Rust, percent: 92.9, color: "#dea584" }
+  - { name: JavaScript, percent: 2.7, color: "#f1e05a" }
+  - { name: HTML, percent: 2.0, color: "#e34c26" }
+  - { name: Other, percent: 2.4, color: "#6e6e73" }
 tags:
   - "all"
   - "software"

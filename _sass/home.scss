@@ -1547,3 +1547,82 @@ html.using-keyboard .project-card:focus-visible,
 .email-link {
   color :$homepage-accent-color;
 }
+
+// Language breakdown: a short, thin strip that belongs to the title block
+// rather than a rule across the card.
+.project-languages {
+  margin-top: 12px;
+  text-align: left;
+}
+.project-languages-bar {
+  display: flex;
+  gap: 2px;
+  width: unquote("min(100%, 320px)");
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.project-languages-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Roboto";
+  font-size: 0.72rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: rgba(225, 225, 225, 0.55);
+  li { margin: 0; }
+  i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 5px;
+    border-radius: 50%;
+    vertical-align: 1px;
+  }
+}
+
+// In the popup the external links sit level with the title. They scroll away
+// with it; the footer keeps the status and any writeup.
+.project-modal {
+  .project-linkbox {
+    position: absolute;
+    top: 30px;
+    right: 32px;
+    margin: 0;
+  }
+  // Keep a long title clear of up to three icons.
+  .project-title { padding-right: 100px; }
+}
+@media screen and (max-width: 700px) {
+  // Left of the close button.
+  .project-modal .project-linkbox { right: 48px; }
+}
+
+// Card face: links in the top right, level with the title and out of the flow so
+// the title sits where it would without them; languages in the footer. The popup
+// is a clone of the same markup and hides both in favour of its own placements.
+.project-corner {
+  position: absolute;
+  top: 19px;
+  right: 20px;
+  .project-linkbox { margin: 0; padding: 0; height: 22px; }
+}
+.project-card:not(.project-modal):has(.project-corner li) .project-title {
+  padding-right: 64px;
+}
+.project-modal .project-corner,
+.project-modal .project-face-languages { display: none; }
+.project-card:not(.project-modal) {
+  .project-upper > .project-languages,
+  .project-footer > :not(.project-face-languages) { display: none; }
+  .project-face-languages {
+    flex: 1 1 auto;
+    min-height: 30px;
+    .project-languages { margin: 0; }
+    .project-languages-bar { width: 100%; }
+  }
+}

@@ -5,6 +5,12 @@ project-status: "Active - Daily Use"
 project-headline: "Interactive status bar driven by a Rust daemon that reports the status of every coding-agent session, across harnesses and remote sessions, and jumps into any of them with a keypress or click."
 github: switchboard
 website: switchboard.nexus
+# Percent of bytes, from `gh api repos/tjmisko/switchboard/languages` (2026-12-07)
+languages:
+  - { name: Rust, percent: 79.7, color: "#dea584" }
+  - { name: JavaScript, percent: 12.6, color: "#f1e05a" }
+  - { name: Python, percent: 3.7, color: "#3f7fc1" }
+  - { name: Other, percent: 4.0, color: "#6e6e73" }
 tags:
   - "all"
   - "software"

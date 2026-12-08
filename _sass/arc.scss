@@ -659,7 +659,7 @@ $arc-fit-size: unquote("max(0.5rem, min(1em, (100cqi - var(--fit) * 0.5px) / (va
 }
 .arc-node-minis {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
   align-self: stretch;
   > .arc-chip { flex: 1 1 0; }
@@ -669,7 +669,7 @@ $arc-fit-size: unquote("max(0.5rem, min(1em, (100cqi - var(--fit) * 0.5px) / (va
 }
 .arc-node:not(.arc-node--section) {
   .arc-node-minis {
-    grid-template-columns: repeat(5, auto);
+    grid-template-columns: repeat(6, auto);
     justify-content: space-between;
   }
   .arc-chip--node-small {
@@ -762,7 +762,7 @@ $arc-fit-size: unquote("max(0.5rem, min(1em, (100cqi - var(--fit) * 0.5px) / (va
   }
   .arc-chip--node-small { padding: 12px 6px; }
   .arc-node-minis {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
   }
 }
